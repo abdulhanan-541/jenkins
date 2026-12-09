@@ -1,1 +1,210 @@
-<h1>Hello from Hanan's CI/CD Pipeline!</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYLINE: A NEW DAWN</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #fff; overflow-x: hidden; background: #0b1026; }
+    #city { position: fixed; inset: 0; z-index: -1; }
+
+    #gate { position: fixed; inset: 0; background: #070a18; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 10; transition: opacity 1.2s; }
+    #gate.hide { opacity: 0; pointer-events: none; }
+    #gate p { color: #8a93b8; letter-spacing: 6px; margin-bottom: 26px; font-size: .85rem; }
+    button { background: none; border: 2px solid #ffb347; color: #ffb347; padding: 14px 40px; font-size: 1rem;
+             letter-spacing: 6px; cursor: pointer; border-radius: 40px; transition: .3s; }
+    button:hover { background: #ffb347; color: #0b1026; box-shadow: 0 0 35px #ffb347; }
+    #sound { position: fixed; top: 20px; right: 20px; z-index: 5; padding: 8px 16px; font-size: .75rem; background: #0b1026aa; }
+
+    section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+              text-align: center; padding: 90px 20px; position: relative; }
+    h1 { font-size: clamp(3rem, 12vw, 8rem); font-weight: 900; letter-spacing: 14px;
+         background: linear-gradient(180deg, #ffffff, #ffb347 70%, #ff6b4a); -webkit-background-clip: text;
+         background-clip: text; color: transparent; filter: drop-shadow(0 0 25px #ff8c4288); }
+    .sub { margin-top: 10px; letter-spacing: 12px; color: #7fe3ff; font-size: clamp(1rem, 3vw, 1.6rem); }
+    .hint { position: absolute; bottom: 30px; color: #c9d1f5; letter-spacing: 4px; font-size: .75rem; animation: bob 2s infinite; }
+    @keyframes bob { 50% { transform: translateY(8px); } }
+
+    h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); letter-spacing: 8px; color: #ffb347; margin-bottom: 24px; text-shadow: 0 0 20px #0008; }
+    .text { max-width: 680px; line-height: 1.9; color: #e3e7ff; font-size: 1.1rem; text-shadow: 0 2px 10px #000; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; max-width: 980px; width: 100%; margin-top: 34px; }
+    .card { background: #0b1026cc; border: 1px solid #7fe3ff44; border-radius: 14px; padding: 30px 22px; backdrop-filter: blur(6px); transition: .4s; }
+    .card:hover { transform: translateY(-10px) rotate(-1deg); border-color: #ffb347; box-shadow: 0 0 30px #ffb34755; }
+    .card b { display: block; font-size: 2.4rem; color: #7fe3ff; margin-bottom: 8px; }
+    .card h3 { color: #ffb347; letter-spacing: 3px; margin-bottom: 10px; }
+    .card p { color: #c9d1f5; line-height: 1.6; }
+
+    .reveal { opacity: 0; transform: translateY(70px) scale(.97); transition: 1.1s; }
+    .reveal.show { opacity: 1; transform: none; }
+    footer { padding: 40px; text-align: center; color: #fff; font-size: .8rem; letter-spacing: 2px; text-shadow: 0 2px 8px #000; }
+  </style>
+</head>
+<body>
+  <canvas id="city"></canvas>
+
+  <div id="gate">
+    <p>TURN YOUR SOUND ON</p>
+    <button id="enter">ENTER THE CITY</button>
+  </div>
+  <button id="sound">🔊 SOUND ON</button>
+
+  <section>
+    <h1>SKYLINE</h1>
+    <p class="sub">A NEW DAWN</p>
+    <p class="hint">SCROLL TO RISE ↓</p>
+  </section>
+
+  <section>
+    <div class="reveal" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <h2>THE CITY NEVER SLEEPS</h2>
+      <p class="text">Every night, one runner crosses the rooftops of Arcadia City, the last one awake before the sun comes back.</p>
+      <div class="grid">
+        <div class="card"><b>12M</b><p>Lights burning across the skyline</p></div>
+        <div class="card"><b>300</b><p>Rooftops crossed before sunrise</p></div>
+        <div class="card"><b>1</b><p>Runner the city calls Skyline</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="reveal" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <h2>THE RUNNER'S CODE</h2>
+      <div class="grid">
+        <div class="card"><h3>NEVER LOOK DOWN</h3><p>The only direction that matters is forward.</p></div>
+        <div class="card"><h3>KEEP THE LIGHTS ON</h3><p>Every window is someone worth protecting.</p></div>
+        <div class="card"><h3>BE GONE BY DAWN</h3><p>A hero is a story the city tells, not a face it remembers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="reveal">
+      <h2>A NEW DAY BEGINS</h2>
+      <p class="text" style="margin-bottom:34px;">The night is over. The city is safe. Until the sun goes down again.</p>
+      <button onclick="window.scrollTo({top:0})">BACK TO THE ROOFTOPS</button>
+    </div>
+  </section>
+
+  <footer>🚀 Deployed by Haseeb using GitHub → Jenkins → SonarQube → Docker on AWS</footer>
+
+  <script>
+    const c = document.getElementById("city"), x = c.getContext("2d");
+    let W, H, far = [], near = [];
+
+    function makeLayer(minH, maxH, gap) {
+      const arr = [];
+      let px = 0;
+      while (px < W) {
+        const w = 40 + Math.random() * 90, h = H * (minH + Math.random() * (maxH - minH)), wins = [];
+        for (let y = H - h + 12; y < H - 12; y += 18)
+          for (let wx = px + 8; wx < px + w - 10; wx += 14)
+            wins.push({ x: wx, y, on: Math.random() < 0.45 });
+        arr.push({ x: px, w, h, wins });
+        px += w + gap;
+      }
+      return arr;
+    }
+
+    function build() {
+      W = c.width = innerWidth; H = c.height = innerHeight;
+      far = makeLayer(0.25, 0.55, 2);
+      near = makeLayer(0.15, 0.4, 6);
+    }
+    build(); addEventListener("resize", build);
+
+    function mix(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+
+    function draw() {
+      const p = Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1));
+      const top = mix([11, 16, 38], [80, 120, 200], p), mid = mix([25, 20, 60], [255, 140, 90], p), bot = mix([60, 30, 70], [255, 200, 120], p);
+      const g = x.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, `rgb(${top})`); g.addColorStop(0.6, `rgb(${mid})`); g.addColorStop(1, `rgb(${bot})`);
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+      const sunY = H * 0.95 - p * H * 0.6;
+      const sg = x.createRadialGradient(W / 2, sunY, 10, W / 2, sunY, 160);
+      sg.addColorStop(0, "#fff6d5"); sg.addColorStop(0.3, "#ffb347"); sg.addColorStop(1, "rgba(255,140,66,0)");
+      x.fillStyle = sg; x.beginPath(); x.arc(W / 2, sunY, 160, 0, Math.PI * 2); x.fill();
+
+      for (const [layer, col, shift] of [[far, "#141a3a", 0.1], [near, "#060812", 0.25]]) {
+        const off = -scrollY * shift % 1;
+        for (const b of layer) {
+          x.fillStyle = col; x.fillRect(b.x, H - b.h + off, b.w, b.h);
+          for (const w of b.wins) {
+            if (Math.random() < 0.002) w.on = !w.on;
+            if (w.on) { x.fillStyle = layer === near ? "#ffd27a" : "#ffd27a66"; x.fillRect(w.x, w.y + off, 6, 9); }
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); }), { threshold: 0.2 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    let ctx, master, soundOn = false, step = 0;
+    const chords = [
+      [220, 261.63, 329.63, 440],
+      [174.61, 220, 261.63, 349.23],
+      [261.63, 329.63, 392, 523.25],
+      [196, 246.94, 293.66, 392]
+    ];
+
+    function tone(freq, dur, type, vol) {
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur);
+    }
+
+    function kick() {
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.25);
+      g.gain.setValueAtTime(0.8, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3);
+    }
+
+    function hat() {
+      const t = ctx.currentTime, len = 0.05;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      n.buffer = buf; f.type = "highpass"; f.frequency.value = 7000; g.gain.value = 0.15;
+      n.connect(f); f.connect(g); g.connect(master); n.start(t);
+    }
+
+    function beat() {
+      if (!soundOn) return;
+      const chord = chords[Math.floor(step / 16) % 4], s = step % 16;
+      tone(chord[s % 4] * (s >= 8 ? 2 : 1), 0.25, "square", 0.05);
+      if (s % 4 === 0) { kick(); tone(chord[0] / 2, 0.5, "sawtooth", 0.12); }
+      if (s % 4 === 2) hat();
+      step++;
+    }
+
+    function startAudio() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0.35;
+      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 3500;
+      master.connect(f); f.connect(ctx.destination);
+      soundOn = true;
+      setInterval(beat, 140);
+    }
+
+    document.getElementById("enter").onclick = () => {
+      document.getElementById("gate").classList.add("hide");
+      startAudio();
+    };
+    const soundBtn = document.getElementById("sound");
+    soundBtn.onclick = () => {
+      if (!ctx) return;
+      if (soundOn) { ctx.suspend(); soundOn = false; soundBtn.textContent = "🔇 SOUND OFF"; }
+      else { ctx.resume(); soundOn = true; soundBtn.textContent = "🔊 SOUND ON"; }
+    };
+  </script>
+</body>
+</html>
