@@ -1,1 +1,3 @@
-
+sonar.projectKey=haseeb-jenkins
+sonar.projectName=haseeb-jenkins
+sonar.sources=.
